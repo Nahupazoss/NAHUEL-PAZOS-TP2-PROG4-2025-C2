@@ -1,0 +1,78 @@
+/* --- Sidebar general --- */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background-color: #f79b118f;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra verticalmente */
+  align-items: flex-start; /* 👈 alinea todo a la izquierda */
+  padding-left: 10px; /* 👈 un pequeño margen, no 20 */
+  box-shadow: 2px 0 10px rgba(226, 6, 178, 0.7);
+}
+
+/* --- Logo --- */
+.sidebar-logo {
+  align-self: center; /* mantiene el logo centrado */
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.logo-img {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 5px;
+}
+
+.logo-text {
+  color: #ce06ad;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Links --- */
+.nav {
+  width: 100%;
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.nav-item {
+  list-style: none;
+}
+
+.nav-link {
+  color: #000000;
+  padding: 10px 10px; /* 👈 menos espacio horizontal */
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0px; /* 👈 menos separación entre ícono y texto */
+  transition: all 0.3s ease;
+  border-radius: 5px;
+  width: 100%;
+  text-decoration: none;
+}
+
+/* Hover animado */
+.nav-link:hover {
+  background-color: #ce06ad;
+  color: #fff;
+  padding-left: 15px;
+}
+
+/* Link activo */
+.nav-link.active {
+  background-color: #444;
+  color: #fff;
+  font-weight: bold;
+}
