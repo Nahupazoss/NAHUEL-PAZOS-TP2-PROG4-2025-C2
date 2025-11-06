@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Usuario } from '../../services/usuario';
 import { Supabase } from '../../services/supabase';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-registro',
@@ -8,13 +9,12 @@ import { Supabase } from '../../services/supabase';
   templateUrl: './registro.html',
   styleUrl: './registro.css',
 })
-export class Registro {
-  constructor(
-    private usuarioService: Usuario,
-    private supabaseService: Supabase
-  ) {}
+export class Registro 
+{
+  constructor(private usuarioService: Usuario,private supabaseService: Supabase , private toastSv : ToastrService) {}
 
-  async onSubmit(event: Event) {
+  async onSubmit(event: Event) 
+  {
     event.preventDefault();
 
     const form = event.target as HTMLFormElement;
@@ -22,21 +22,19 @@ export class Registro {
 
     const file = formData.get('imagen') as File;
 
-    try {
-      // 🔹 1. Subimos la imagen a Supabase
+    try 
+    {
       const filePath = `fotos/${Date.now()}_${file.name}`;
-      const { data, error } = await this.supabaseService.uploadFile('perfiles', filePath, file);
+      const { data, error } = await this.supabaseService.uploadFile('fotos', filePath, file);
 
-      if (error) {
-        console.error('❌ Error al subir imagen:', error);
-        alert('Error al subir imagen');
+      if (error) 
+      {
+        this.toastSv.error('❌ Error al subir imagen:');
         return;
       }
 
-      // 🔹 2. Obtenemos la URL pública
-      const publicUrl = await this.supabaseService.getPublicUrl('perfiles', filePath);
+      const publicUrl = await this.supabaseService.getPublicUrl('fotos', filePath);
 
-      // 🔹 3. Creamos el objeto usuario con la URL real
       const usuario = {
         nombre: formData.get('nombre'),
         apellido: formData.get('apellido'),
@@ -45,23 +43,24 @@ export class Registro {
         password: formData.get('password'),
         fechanacimiento: formData.get('fechaNacimiento'),
         descripcion: formData.get('descripcion'),
-        fotoUrl: publicUrl, // ✅ URL real subida a Supabase
+        fotoUrl: publicUrl,
       };
 
-      // 🔹 4. Enviamos al backend NestJS
       this.usuarioService.registrarUsuario(usuario).subscribe({
-        next: (res) => {
-          console.log('✅ Usuario registrado correctamente:', res);
-          alert('Usuario creado con éxito');
+        next: (res) => 
+        {
+          this.toastSv.success('✅ Usuario registrado correctamente');
         },
-        error: (err) => {
-          console.error('❌ Error al registrar usuario:', err);
-          alert('Ocurrió un error al registrar el usuario');
+        error: (err) => 
+        {
+          this.toastSv.error('❌ Error al registrar usuario:');
         },
       });
-    } catch (error) {
-      console.error('⚠️ Error general en el registro:', error);
-      alert('Error inesperado durante el registro');
+    } 
+    catch (error) 
+    {
+      this.toastSv.error('⚠️ Error general en el registro:');
+      console.log(error);
     }
   }
 }

@@ -1,1 +1,17 @@
-<p>miperfil works!</p>
+<div class="perfil-container">
+  <div class="perfil-header">
+    <div class="perfil-foto">
+      <img [src]="usuario.fotoUrl || 'assets/default-avatar.png'" alt="Foto de perfil" />
+
+    </div>
+    <div class="perfil-info">
+      <h2>{{ usuario.nombre }} {{ usuario.apellido }}</h2>
+      <p class="username">@{{ usuario.username }}</p>
+      <p class="correo">{{ usuario.correo }}</p>
+      <p class="fechaNacimiento">{{ usuario.fechanacimiento | date:'dd/MM/yyyy' }}</p>
+      <p class="bio">{{ usuario.descripcion }}</p>
+      <button class="editar-perfil">Editar perfil</button>
+    </div>
+  </div>
+
+

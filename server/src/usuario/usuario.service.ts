@@ -1,29 +1,51 @@
-import { Injectable } from '@nestjs/common';
-import { CreateUsuarioDto } from './dto/create-usuario.dto';
-import { UpdateUsuarioDto } from './dto/update-usuario.dto';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Usuario } from './entities/usuario.entity';
 import { Model } from 'mongoose';
+import { CreateUsuarioDto } from './dto/create-usuario.dto';
+import { UpdateUsuarioDto } from './dto/update-usuario.dto';
+import { JwtService } from '@nestjs/jwt';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsuarioService {
-
-  constructor(@InjectModel(Usuario.name) private instModel : Model<Usuario>)
-  {
-
-  }
+  constructor(
+    @InjectModel(Usuario.name) private instModel: Model<Usuario>,
+    private jwtService: JwtService
+  ) {}
 
   async create(createUsuarioDto: CreateUsuarioDto) 
   {
-    const documento = new this.instModel(createUsuarioDto);
-    console.log(documento);
-    const guardado = await documento.save();
+  const documento = new this.instModel({
+    ...createUsuarioDto,
+  });
+  const guardado = await documento.save();
+  return guardado;
+  }
 
-    return guardado;
+  async login(loginDto: any) 
+  {
+    const { correo, password } = loginDto;
+    const usuario = await this.instModel.findOne({ correo });
+
+    if (!usuario) throw new UnauthorizedException('Usuario no encontrado');
+
+    const isPasswordValid = await bcrypt.compare(password, usuario.password);
+    if (!isPasswordValid)
+    throw new UnauthorizedException('Contraseña incorrecta');
+
+    // Creamos el token JWT
+    const payload = { sub: usuario._id, username: usuario.username };
+    const token = this.jwtService.sign(payload);
+
+    // Devolvemos el usuario sin la contraseña
+    const { password: _, ...userWithoutPass } = usuario.toObject();
+
+    return { ...userWithoutPass, token };
   }
 
   findAll() {
-    return `This action returns all usuario`;
+    return this.instModel.find();
   }
 
   findOne(id: number) {

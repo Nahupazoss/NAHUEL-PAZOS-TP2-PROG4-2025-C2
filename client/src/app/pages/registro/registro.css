@@ -14,6 +14,7 @@
   border-radius: 100px;
   box-shadow: 0 0 20px rgba(206, 6, 173, 0.3);
   width: 520px;
+  animation: fadeSlideIn 0.8s ease forwards;
 }
 
 
@@ -101,5 +102,17 @@ button:hover {
 
   .form-row {
     flex-direction: column;
+  }
+}
+
+
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

@@ -1,0 +1,71 @@
+.perfil-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.perfil-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.perfil-foto img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ccc;
+}
+
+.perfil-info h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.username {
+  color: #555;
+  margin: 5px 0;
+}
+
+.bio {
+  margin-bottom: 10px;
+}
+
+.editar-perfil {
+  padding: 6px 12px;
+  background-color: #3897f0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.perfil-estadisticas {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.estadistica {
+  text-align: center;
+}
+
+.estadistica .numero {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.post img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+}
