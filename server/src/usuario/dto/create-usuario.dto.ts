@@ -32,4 +32,9 @@ export class CreateUsuarioDto
     @IsString()
     @IsDefined()
     fotoUrl : string;
+
+    @IsString()
+    role?: string = 'usuario'; // 👈 NUEVO
+
+    isActive?: boolean = true; // 👈 NUEVO
 }

@@ -32,6 +32,12 @@ export class Usuario
 
     @Prop({required : true})
     fotoUrl : string;
+    
+    @Prop({ default: 'usuario' }) // 👈 NUEVO
+    role: string;
+
+    @Prop({ default: true }) // 👈 NUEVO
+    isActive: boolean;
 }
 
 export const UsuarioSchema = SchemaFactory.createForClass(Usuario);

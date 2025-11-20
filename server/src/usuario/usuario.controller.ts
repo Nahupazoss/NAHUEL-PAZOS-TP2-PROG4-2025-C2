@@ -4,6 +4,7 @@ import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { LoginUsuarioDto } from './dto/login-usuario.dto';
 import { AuthGuard } from '@nestjs/passport';
+import { AdminRoleGuard } from 'src/auth/admin.strategy';
 
 @Controller('usuario')
 export class UsuarioController {
@@ -29,6 +30,12 @@ export class UsuarioController {
       };
   }
 
+  @UseGuards(AuthGuard('jwt'), AdminRoleGuard)
+  @Post('admin')
+  createAdmin(@Body() createUsuarioDto: CreateUsuarioDto) {
+    return this.usuarioService.create(createUsuarioDto);
+  }
+
   @Get()
   findAll() {
     return this.usuarioService.findAll();
@@ -44,8 +51,20 @@ export class UsuarioController {
     return this.usuarioService.update(+id, updateUsuarioDto);
   }
 
+  @UseGuards(AuthGuard('jwt'), AdminRoleGuard)
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id') id: string) 
+  {
     return this.usuarioService.remove(+id);
   }
+
+  @UseGuards(AuthGuard('jwt'), AdminRoleGuard)
+  @Patch('toggle/:id')
+  toggleUsuario(@Param('id') id: string) 
+  {
+    return this.usuarioService.toggleUsuario(id);
+  }
+  
+
+
 }

@@ -28,7 +28,9 @@ export class UsuarioService {
     const { correo, password } = loginDto;
     const usuario = await this.instModel.findOne({ correo });
 
+    
     if (!usuario) throw new UnauthorizedException('Usuario no encontrado');
+    if (!usuario.isActive)throw new UnauthorizedException('Usuario deshabilitado por un administrador');
 
     const isPasswordValid = await bcrypt.compare(password, usuario.password);
     if (!isPasswordValid)
@@ -42,6 +44,19 @@ export class UsuarioService {
     const { password: _, ...userWithoutPass } = usuario.toObject();
 
     return { ...userWithoutPass, token };
+  }
+
+
+  async toggleUsuario(id: string) 
+  {
+    const usuario = await this.instModel.findById(id);
+
+    if (!usuario) throw new UnauthorizedException('Usuario no encontrado');
+
+    usuario.isActive = !usuario.isActive;
+    await usuario.save();
+
+    return { message: `Usuario ${usuario.isActive ? 'habilitado' : 'deshabilitado'}` };
   }
 
   findAll() {

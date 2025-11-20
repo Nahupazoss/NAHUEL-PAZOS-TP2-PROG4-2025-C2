@@ -1,0 +1,94 @@
+<div class="container mt-4">
+
+  <!-- Formulario para crear usuario -->
+  @if (auth.isAdmin()) {
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Crear nuevo usuario</h5>
+      </div>
+      <div class="card-body">
+        <form (Submit)="agregarUsuario(); $event.preventDefault()">
+          <div class="mb-3">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="formUsuario.value.nombre" name="nombre" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label>Apellido</label>
+            <input type="text" [(ngModel)]="formUsuario.value.apellido" name="apellido" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label>Correo</label>
+            <input type="email" [(ngModel)]="formUsuario.value.correo" name="correo" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label>Username</label>
+            <input type="text" [(ngModel)]="formUsuario.value.username" name="username" class="form-control" required />
+          </div>
+            <div class="mb-3">
+                <label>descripcion</label>
+                <input type="text" [(ngModel)]="formUsuario.value.descripcion" name="descripcion" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label for="imagen">Imagen de perfil</label>
+            <input id="imagen" type="file" accept="image/*" (change)="onFileSelected($event)" />
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="formUsuario.value.password" name="password" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label>Role</label>
+            <select [(ngModel)]="formUsuario.value.role" name="role" class="form-control">
+              <option value="usuario">Usuario</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Crear usuario</button>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Listado de usuarios -->
+  <div class="card">
+    <div class="card-header">
+      <h5>Usuarios registrados</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for ( usuario of usuarios; track usuario._id) {
+            <tr>
+              <td>{{usuario.nombre}}</td>
+              <td>{{usuario.apellido}}</td>
+              <td>{{usuario.correo}}</td>
+              <td>{{usuario.username}}</td>
+              <td>{{usuario.role}}</td>
+              <td>{{ usuario.isActive ? 'Sí' : 'No' }}</td>
+              <td>
+                <button class="btn btn-sm btn-warning me-1" (click)="toggleUsuario(usuario._id)">
+                  {{ usuario.isActive ? 'Deshabilitar' : 'Habilitar' }}
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="eliminarUsuario(usuario._id)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

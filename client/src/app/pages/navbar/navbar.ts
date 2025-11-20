@@ -14,6 +14,7 @@ import { ToastrService } from 'ngx-toastr';
 export class Navbar 
 {
   isLoggedIn = false;
+  isAdmin = false;
 
   constructor(private authService: Auth,private router : Router,private toastSv : ToastrService) {}
 
@@ -21,6 +22,8 @@ export class Navbar
   {
     this.authService.isLoggedIn$.subscribe((estado) => {
       this.isLoggedIn = estado;
+      const user = this.authService.getUser();
+      this.isAdmin = user?.role === 'admin';
     });
   }
 

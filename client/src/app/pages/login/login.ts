@@ -33,7 +33,7 @@ export class Login
         if (res && res.token) 
         {
           // Guarda el token
-          this.authService.login(res.token);
+          this.authService.login(res.token, res);
 
           // Guarda el usuario completo (sin el token)
           const { token, ...usuarioSinToken } = res;
