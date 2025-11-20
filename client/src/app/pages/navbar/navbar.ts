@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink],
+  standalone: true, 
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })

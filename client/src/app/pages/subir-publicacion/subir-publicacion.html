@@ -1,0 +1,36 @@
+<div class="subir-container">
+  <div class="subir-card">
+    <h2 class="subir-title">Subir publicación</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Descripción -->
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          placeholder="Escribe algo sobre tu publicación..."
+        ></textarea>
+      </div>
+
+      <!-- Imagen -->
+      <div class="form-group">
+        <label for="imagen">Seleccionar imagen</label>
+        <input
+          type="file"
+          id="imagen"
+          (change)="onFileChange($event)"
+          accept="image/*"
+        />
+      </div>
+
+      <!-- Previsualización -->
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Previsualización" />
+      </div>
+
+      <!-- Botón -->
+      <button type="submit">Publicar</button>
+    </form>
+  </div>
+</div>

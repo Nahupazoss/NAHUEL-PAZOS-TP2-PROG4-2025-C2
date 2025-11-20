@@ -1,1 +1,76 @@
-<p>publicaciones works!</p>
+<div class="publicaciones-container">
+
+  <!-- 🔽 Selector de orden -->
+  <div class="orden-container">
+    <label for="orden">Ordenar por:</label>
+    <select id="orden" [(ngModel)]="ordenSeleccionado" (change)="cambiarOrden()">
+      <option value="date">Fecha</option>
+      <option value="likes">Likes</option>
+    </select>
+  </div>
+
+  @if (publicaciones.length === 0) 
+  {
+    <p class="no-publicaciones">No hay publicaciones todavía</p>
+  } 
+  @else 
+  {
+    <div class="publicaciones-grid">
+      @for (pub of publicaciones; track pub._id) 
+      {
+
+        <div class="publicacion-card">
+
+          <img [src]="pub.imageUrl" alt="Publicación" class="publicacion-imagen" />
+
+          <div class="publicacion-usuario">
+            👤 {{ pub.usuarioId?.username }}
+          </div>
+
+          <div class="publicacion-contenido">
+            <p class="descripcion">{{ pub.descripcion }}</p>
+
+            <div class="acciones">
+              <button (click)="darLike(pub._id)" class="btn-like">
+                ❤️ {{ pub.likes.length }}
+              </button>
+            </div>
+
+            <div class="comentarios">
+              <h4>Comentarios</h4>
+
+              @if (pub.comentarios?.length > 0) 
+              {
+                @for (coment of pub.comentarios; track $index) 
+                {
+                  <div class="comentario">
+                    <span class="usuario">
+                      👤 {{ coment.usuarioId?.username || 'Usuario' }}
+                    </span>
+                    <p>{{ coment.texto }}</p>
+                  </div>
+                }
+              } 
+              @else 
+              {
+                <p class="sin-comentarios">Sin comentarios aún</p>
+              }
+
+              <div class="agregar-comentario">
+                <input
+                  type="text"
+                  placeholder="Escribe un comentario..."
+                  [(ngModel)]="comentarios[pub._id]"
+                />
+                <button (click)="comentar(pub._id)">💬 Enviar</button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -9,12 +9,12 @@ import { JwtModule } from '@nestjs/jwt';
   imports: [
     MongooseModule.forFeature([{ name: Usuario.name, schema: UsuarioSchema }]),
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'secreto123', 
+      secret: process.env.JWT_SECRET || 'secreto123',
       signOptions: { expiresIn: '5m' },
     }),
   ],
   controllers: [UsuarioController],
   providers: [UsuarioService],
-  exports: [UsuarioService],
+  exports: [UsuarioService, JwtModule],
 })
 export class UsuarioModule {}

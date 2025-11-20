@@ -10,17 +10,17 @@ import * as bcrypt from 'bcrypt';
 @Injectable()
 export class UsuarioService {
   constructor(
-    @InjectModel(Usuario.name) private instModel: Model<Usuario>,
+    @InjectModel(Usuario.name) public instModel: Model<Usuario>,
     private jwtService: JwtService
   ) {}
 
   async create(createUsuarioDto: CreateUsuarioDto) 
   {
-  const documento = new this.instModel({
-    ...createUsuarioDto,
-  });
-  const guardado = await documento.save();
-  return guardado;
+    const documento = new this.instModel({
+      ...createUsuarioDto,
+    });
+    const guardado = await documento.save();
+    return guardado;
   }
 
   async login(loginDto: any) 

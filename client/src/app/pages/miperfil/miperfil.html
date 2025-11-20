@@ -2,8 +2,8 @@
   <div class="perfil-header">
     <div class="perfil-foto">
       <img [src]="usuario.fotoUrl || 'assets/default-avatar.png'" alt="Foto de perfil" />
-
     </div>
+
     <div class="perfil-info">
       <h2>{{ usuario.nombre }} {{ usuario.apellido }}</h2>
       <p class="username">@{{ usuario.username }}</p>
@@ -14,4 +14,21 @@
     </div>
   </div>
 
+  <!-- ⭐️ ÚLTIMAS 3 PUBLICACIONES -->
+  <div class="ultimas-publicaciones">
+    <h3>🕓 Últimas publicaciones</h3>
 
+    @if (ultimasPublicaciones.length === 0) {
+      <p>No has publicado nada todavía.</p>
+    } @else {
+      <div class="pubs-grid">
+        @for (pub of ultimasPublicaciones; track pub._id) {
+          <div class="pub-card">
+            <img [src]="pub.imageUrl" alt="Publicación" />
+            <p class="descripcion">{{ pub.descripcion }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

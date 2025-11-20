@@ -2,70 +2,85 @@
   <div class="register-card">
     <h2 class="register-title">Crea tu cuenta!</h2>
 
-    <!-- 🔹 Agregamos (submit)="onSubmit($event)" -->
-    <form (submit)="onSubmit($event)">
+    <form [formGroup]="formRegisterGroup" (ngSubmit)="onSubmit()" novalidate>
+
       <div class="form-row">
         <div class="form-group">
           <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+          <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre" />
+          @if (formRegisterGroup.controls.nombre.touched && formRegisterGroup.controls.nombre.errors) {
+            <small class="error">El nombre debe tener entre 3 y 10 caracteres</small>
+          }
         </div>
 
         <div class="form-group">
           <label for="apellido">Apellido</label>
-          <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required />
+          <input id="apellido" type="text" formControlName="apellido" placeholder="Tu apellido" />
+          @if (formRegisterGroup.controls.apellido.touched && formRegisterGroup.controls.apellido.errors) {
+            <small class="error">El apellido debe tener entre 3 y 10 caracteres</small>
+          }
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label for="correo">Correo electrónico</label>
-          <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required />
+          <input id="correo" type="email" formControlName="correo" placeholder="ejemplo@correo.com" />
+          @if (formRegisterGroup.controls.correo.touched && formRegisterGroup.controls.correo.errors) {
+            <small class="error">Correo inválido o requerido</small>
+          }
         </div>
 
         <div class="form-group">
           <label for="username">Nombre de usuario</label>
-          <input type="text" id="username" name="username" placeholder="Tu nombre de usuario" required />
+          <input id="username" type="text" formControlName="username" placeholder="Tu nombre de usuario" />
+          @if (formRegisterGroup.controls.username.touched && formRegisterGroup.controls.username.errors) {
+            <small class="error">El username debe tener entre 3 y 15 caracteres</small>
+          }
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label for="password">Contraseña</label>
-          <input type="password" id="password" name="password" placeholder="Contraseña" required />
+          <input id="password" type="password" formControlName="password" placeholder="Contraseña" />
+          @if (formRegisterGroup.controls.password.touched && formRegisterGroup.controls.password.errors) {
+            <small class="error">La contraseña debe tener mínimo 6 caracteres</small>
+          }
         </div>
 
         <div class="form-group">
           <label for="confirmPassword">Repetir contraseña</label>
-          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repetir contraseña" required />
+          <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Repetir contraseña" />
+          @if (formRegisterGroup.hasError('noCoinciden') && formRegisterGroup.controls.confirmPassword.touched) 
+          {
+            <small class="error">Las contraseñas no coinciden</small>
+          }
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label for="fechaNacimiento">Fecha de nacimiento</label>
-          <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
-        </div>
-
-        <div class="form-group">
-          <label for="perfil">Perfil</label>
-          <select id="perfil" name="perfil">
-            <option value="usuario" selected>Usuario</option>
-            <option value="administrador">Administrador</option>
-          </select>
+          <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" />
         </div>
       </div>
 
       <div class="form-group full-width">
         <label for="descripcion">Descripción breve</label>
-        <textarea id="descripcion" name="descripcion" placeholder="Contanos algo sobre vos..." required></textarea>
+        <textarea id="descripcion" formControlName="descripcion" placeholder="Contanos algo sobre vos..."></textarea>
       </div>
 
       <div class="form-group full-width">
         <label for="imagen">Imagen de perfil</label>
-        <input type="file" id="imagen" name="imagen" accept="image/*" required />
+        <input id="imagen" type="file" accept="image/*" (change)="onFileSelected($event)" />
+        @if (!imagenFile && formRegisterGroup.touched) 
+        {
+          <small class="error">Debes seleccionar una imagen</small>
+        }
       </div>
 
-      <button type="submit">Registrarse</button>
+      <button type="submit" [disabled]="!formRegisterGroup.valid">Registrarse</button>
     </form>
   </div>
 </div>

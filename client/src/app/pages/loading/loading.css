@@ -1,0 +1,14 @@
+.loading-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  gap: 20px;
+}
+
+.spinner-gif {
+  width: 120px; /* Ajustá el tamaño a gusto */
+  height: auto;
+}

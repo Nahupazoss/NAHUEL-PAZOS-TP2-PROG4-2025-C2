@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
@@ -9,7 +10,8 @@ export class Auth
  private isLoggedInSubject = new BehaviorSubject<boolean>(this.checkToken());
   isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
-  constructor() {}
+  private apiUrl = 'http://localhost:3000';
+  constructor(private http: HttpClient) {}
 
   private checkToken(): boolean {
     const token = localStorage.getItem('token');
@@ -30,5 +32,14 @@ export class Auth
   isLoggedIn(): boolean {
     return this.isLoggedInSubject.value;
   }
-  
+
+  autorizar() 
+  {
+    return this.http.get(`${this.apiUrl}/usuario/autorizar`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    });
+
+  }
 }

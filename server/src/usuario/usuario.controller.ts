@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request } from '@nestjs/common';
 import { UsuarioService } from './usuario.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { LoginUsuarioDto } from './dto/login-usuario.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('usuario')
 export class UsuarioController {
@@ -17,7 +18,17 @@ export class UsuarioController {
   login(@Body() loginDto: LoginUsuarioDto) {
   return this.usuarioService.login(loginDto);
   }
-  
+
+   @Get('autorizar')
+    @UseGuards(AuthGuard('jwt'))
+    autorizar(@Request() req) 
+    {
+      return {
+        message: 'Token válido',
+        user: req.user
+      };
+  }
+
   @Get()
   findAll() {
     return this.usuarioService.findAll();
