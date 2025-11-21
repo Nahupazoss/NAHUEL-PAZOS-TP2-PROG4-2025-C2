@@ -3,6 +3,7 @@ import { PublicacionesService } from '../../services/publicaciones-service';
 import { ToastrService } from 'ngx-toastr';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-publicaciones',
@@ -16,7 +17,8 @@ export class Publicaciones implements OnInit
   ordenSeleccionado = 'date';
   private publicacionesService = inject(PublicacionesService);
   private toast = inject(ToastrService);
-
+  public auth = inject(Auth); 
+  public confirmDeleteId: string | null = null;
   publicaciones: any[] = [];
   comentarios: { [key: string]: string } = {}; // comentario temporal por publicación
 
@@ -91,4 +93,23 @@ export class Publicaciones implements OnInit
     this.cargarPublicaciones(this.ordenSeleccionado);
   }
 
+ abrirConfirmacion(id: string) 
+ {
+  this.confirmDeleteId = id;
+  }
+
+  eliminarPublicacion(id: string) 
+  {
+    this.publicacionesService.eliminarPublicacion(id).subscribe({
+      next: () => {
+        this.toast.success("🗑️ Publicación eliminada");
+        this.confirmDeleteId = null;
+        this.cargarPublicaciones();
+      },
+      error: () => {
+        this.toast.error("❌ No autorizado para eliminar esta publicación");
+        this.confirmDeleteId = null;
+      }
+    });
+  }
 }

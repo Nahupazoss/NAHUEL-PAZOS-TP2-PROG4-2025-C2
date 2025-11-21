@@ -5,10 +5,11 @@ import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { LoginUsuarioDto } from './dto/login-usuario.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { AdminRoleGuard } from 'src/auth/admin.strategy';
+import { JwtService } from '@nestjs/jwt';
 
 @Controller('usuario')
 export class UsuarioController {
-  constructor(private readonly usuarioService: UsuarioService) {}
+  constructor(private readonly usuarioService: UsuarioService,private readonly jwtService:JwtService ) {}
 
   @Post()
   create(@Body() createUsuarioDto: CreateUsuarioDto) {
@@ -55,7 +56,7 @@ export class UsuarioController {
   @Delete(':id')
   remove(@Param('id') id: string) 
   {
-    return this.usuarioService.remove(+id);
+    return this.usuarioService.remove(id);
   }
 
   @UseGuards(AuthGuard('jwt'), AdminRoleGuard)
@@ -64,7 +65,22 @@ export class UsuarioController {
   {
     return this.usuarioService.toggleUsuario(id);
   }
-  
+
+  @Post('refresh')
+  @UseGuards(AuthGuard('jwt'))
+  refreshToken(@Request() req) 
+  {
+    const payload = 
+    {
+      sub: req.user.id,
+      username: req.user.username,
+      role: req.user.role
+    };
+
+    const token = this.jwtService.sign(payload);
+
+    return { token };
+  }
 
 
 }

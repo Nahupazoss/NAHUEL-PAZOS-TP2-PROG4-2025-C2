@@ -67,7 +67,7 @@ export class PublicacionesController {
   @Delete(':id')
   remove(@Req() req, @Param('id') id: string) 
   {
-    return this.publicacionesService.remove(id, req.user.id);
+    return this.publicacionesService.remove(id, req.user.id, req.user.role);
   }
 
 

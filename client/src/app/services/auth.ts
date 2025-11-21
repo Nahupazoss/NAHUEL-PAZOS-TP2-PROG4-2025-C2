@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { TokenTimer } from './token-timer';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class Auth
   isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
   private apiUrl = 'http://localhost:3000';
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private tokenTimer : TokenTimer) {}
 
   private checkToken(): boolean {
     const token = localStorage.getItem('token');
@@ -23,6 +24,7 @@ export class Auth
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(user));
     this.isLoggedInSubject.next(true);
+    this.tokenTimer.startMonitoringToken();
   }
 
   logout() {
@@ -75,9 +77,9 @@ export class Auth
   toggleUsuario(id: string): Observable<any> 
   {
     return this.http.patch(`${this.apiUrl}/usuario/toggle/${id}`, {}, {
-      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+    headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
     });
-  }
+}
 
   removeUsuario(id: string): Observable<any> 
   {

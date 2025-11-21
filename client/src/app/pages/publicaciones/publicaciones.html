@@ -9,24 +9,31 @@
     </select>
   </div>
 
-  @if (publicaciones.length === 0) 
-  {
+  @if (publicaciones.length === 0) {
     <p class="no-publicaciones">No hay publicaciones todavía</p>
-  } 
-  @else 
-  {
+  } @else {
+
     <div class="publicaciones-grid">
-      @for (pub of publicaciones; track pub._id) 
-      {
+      @for (pub of publicaciones; track pub._id) {
 
         <div class="publicacion-card">
 
+          <!-- Imagen -->
           <img [src]="pub.imageUrl" alt="Publicación" class="publicacion-imagen" />
 
+          <!-- Usuario -->
           <div class="publicacion-usuario">
             👤 {{ pub.usuarioId?.username }}
           </div>
 
+          <!-- 🔥 BOTÓN ELIMINAR SOLO PARA ADMIN -->
+          @if (auth.isAdmin()) {
+            <button class="btn-eliminar" (click)="abrirConfirmacion(pub._id)">
+              🗑️ Eliminar
+            </button>
+          }
+
+          <!-- Contenido -->
           <div class="publicacion-contenido">
             <p class="descripcion">{{ pub.descripcion }}</p>
 
@@ -36,13 +43,12 @@
               </button>
             </div>
 
+            <!-- Comentarios -->
             <div class="comentarios">
               <h4>Comentarios</h4>
 
-              @if (pub.comentarios?.length > 0) 
-              {
-                @for (coment of pub.comentarios; track $index) 
-                {
+              @if (pub.comentarios?.length > 0) {
+                @for (coment of pub.comentarios; track $index) {
                   <div class="comentario">
                     <span class="usuario">
                       👤 {{ coment.usuarioId?.username || 'Usuario' }}
@@ -50,9 +56,7 @@
                     <p>{{ coment.texto }}</p>
                   </div>
                 }
-              } 
-              @else 
-              {
+              } @else {
                 <p class="sin-comentarios">Sin comentarios aún</p>
               }
 
@@ -68,9 +72,26 @@
             </div>
 
           </div>
-
         </div>
+
+        <!-- 🔥 MODAL DE CONFIRMACIÓN -->
+        @if (confirmDeleteId === pub._id) {
+          <div class="modal-backdrop">
+            <div class="modal-content">
+              <p>¿Seguro que quieres eliminar esta publicación?</p>
+
+              <button class="btn-confirm" (click)="eliminarPublicacion(pub._id)">
+                Sí, eliminar
+              </button>
+              <button class="btn-cancel" (click)="confirmDeleteId = null">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        }
+
       }
     </div>
+
   }
 </div>

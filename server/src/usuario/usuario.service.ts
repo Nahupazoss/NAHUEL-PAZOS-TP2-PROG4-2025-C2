@@ -37,7 +37,11 @@ export class UsuarioService {
     throw new UnauthorizedException('Contraseña incorrecta');
 
     // Creamos el token JWT
-    const payload = { sub: usuario._id, username: usuario.username };
+   const payload = {
+    sub: usuario._id,
+    username: usuario.username,
+    role: usuario.role
+  };
     const token = this.jwtService.sign(payload);
 
     // Devolvemos el usuario sin la contraseña
@@ -72,7 +76,13 @@ export class UsuarioService {
     return `This action updates a #${id} usuario`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} usuario`;
-  }
+  async remove(id: string) 
+  {
+    const usuario = await this.instModel.findByIdAndDelete(id);
+    if (!usuario) 
+    {
+      throw new UnauthorizedException('Usuario no encontrado');
+    }
+    return { message: 'Usuario eliminado correctamente' };
+}
 }

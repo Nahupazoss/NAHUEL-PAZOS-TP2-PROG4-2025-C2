@@ -6,6 +6,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Loading } from "./pages/loading/loading";
 import { CommonModule } from '@angular/common';
 import { Auth } from './services/auth';
+import { TokenTimer } from './services/token-timer';
 
 @Component({
   selector: 'app-root',
@@ -18,9 +19,10 @@ export class App {
 
   loading = signal(false);
 
-  constructor(private authService: Auth, private router: Router) {}
+  constructor(private authService: Auth, private router: Router,private tokenTimer : TokenTimer) {}
 
-  ngOnInit() {
+  ngOnInit() 
+  {
 
     // 🔍 solo si estoy en "/"
     if (this.router.url === "/") {

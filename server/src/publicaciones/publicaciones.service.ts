@@ -37,9 +37,11 @@ export class PublicacionesService
       .exec();
 
     // ordenar
-    if (sortBy === 'likes') {
+    if (sortBy === 'likes') 
+    {
       publicaciones = publicaciones.sort((a, b) => b.likes.length - a.likes.length);
-    } else {
+    } else 
+    {
       publicaciones = publicaciones.sort((a, b) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime());
     }
 
@@ -67,22 +69,22 @@ export class PublicacionesService
   }
 
   // 🔴 Eliminar una publicación
-  async remove(id: string, userId: string): Promise<void> 
+  async remove(id: string, userId: string, userRole: string): Promise<void> 
   {
-    
     const publicacion = await this.publicacionModel.findById(id);
-    if(!publicacion) 
+    if (!publicacion) 
     {
       throw new NotFoundException('Publicación no encontrada');
     }
 
-    if (publicacion.usuarioId.toString() !== userId) 
+    // Si NO es dueño y NO es admin → No autorizado
+    if (publicacion.usuarioId.toString() !== userId && userRole !== 'admin') 
     {
       throw new NotFoundException('No autorizado para eliminar esta publicación');
     }
 
-    await this.publicacionModel.findByIdAndDelete(id);
-  }
+  await this.publicacionModel.findByIdAndDelete(id);
+}
 
   async agregarComentario(id: string, usuarioId: string, texto: string): Promise<Publicacion> 
   {

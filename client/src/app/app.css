@@ -1,0 +1,32 @@
+/* Centrar el toast en el medio de la pantalla */
+.toast-center {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%);
+  margin: 0 !important;
+  position: fixed !important;
+  z-index: 999999 !important;
+
+  /* Tamaño más grande tipo modal */
+  width: 350px !important;  
+  text-align: center;
+  font-size: 18px;
+  padding: 20px !important;
+  border-radius: 10px !important;
+}
+
+/* Aumentar el tamaño del título */
+.toast-title {
+  font-size: 20px !important;
+  font-weight: bold !important;
+}
+
+/* Aumentar el mensaje */
+.toast-message {
+  font-size: 16px !important;
+}
+
+.toast-center .toast-close-button {
+  font-size: 22px !important;
+  right: -5px;
+}
