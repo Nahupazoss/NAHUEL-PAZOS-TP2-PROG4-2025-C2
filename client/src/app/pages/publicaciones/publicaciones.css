@@ -248,3 +248,24 @@ h2 {
   padding: 8px 12px;
   border-radius: 6px;
 }
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.paginacion button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2d5bff;
+  color: white;
+  cursor: pointer;
+}
+
+.paginacion button[disabled] {
+  background: #8fa2ff;
+  cursor: not-allowed;
+}

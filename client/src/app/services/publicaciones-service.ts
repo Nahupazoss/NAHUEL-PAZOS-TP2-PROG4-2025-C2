@@ -22,9 +22,15 @@ export class PublicacionesService {
   }
 
   // Obtener todas las publicaciones (no necesita token si es público)
-  obtenerPublicaciones(orden: string = 'date'): Observable<any[]> 
+  obtenerPublicaciones(page = 1, limit = 5, orden: string = 'date') 
   {
-    return this.http.get<any[]>(`${this.apiUrl}?sort=${orden}`);
+    return this.http.get(`${this.apiUrl}`, {
+    params: {
+    sort: orden,
+    page,
+    limit
+    }
+    });
   }
 
 

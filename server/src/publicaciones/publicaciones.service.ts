@@ -4,6 +4,7 @@ import { Model, Types } from 'mongoose';
 import { UpdatePublicacioneDto } from './dto/update-publicacione.dto';
 import { Publicacion } from './entities/publicacione.entity';
 import { CreatePublicacionDto } from './dto/create-publicacione.dto';
+import { SortOrder } from 'mongoose';
 
 @Injectable()
 export class PublicacionesService 
@@ -29,24 +30,31 @@ export class PublicacionesService
     const limit = Math.max(1, Number(query.limit) || 10);
     const skip = (page - 1) * limit;
 
-    let publicaciones = await this.publicacionModel
-      .find()
-      .populate('usuarioId', 'username fotoUrl')
-      .populate('comentarios.usuarioId', 'username fotoUrl')
-      .lean()
-      .exec();
+    const sortOptions: Record<string, SortOrder> =
+      sortBy === 'likes'
+        ? { likes: -1 }
+        : { fecha: -1 };
 
-    // ordenar
-    if (sortBy === 'likes') 
-    {
-      publicaciones = publicaciones.sort((a, b) => b.likes.length - a.likes.length);
-    } else 
-    {
-      publicaciones = publicaciones.sort((a, b) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime());
-    }
+    const [publicaciones, total] = await Promise.all([
+      this.publicacionModel
+        .find()
+        .populate('usuarioId', 'username fotoUrl')
+        .populate('comentarios.usuarioId', 'username fotoUrl')
+        .sort(sortOptions)    
+        .skip(skip)
+        .limit(limit)
+        .lean()
+        .exec(),
 
-    // paginar
-    return publicaciones.slice(skip, skip + limit);
+      this.publicacionModel.countDocuments()
+    ]);
+
+    return {
+      total,
+      page,
+      limit,
+      publicaciones,
+    };
   }
 
   async findOne(id: string) 

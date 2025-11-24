@@ -92,6 +92,18 @@
 
       }
     </div>
+    <div class="paginacion">
+  <button (click)="paginaAnterior()" [disabled]="page === 1">
+    ◀ Anterior
+  </button>
+
+  <span>Página {{ page }}</span>
+
+  <button (click)="paginaSiguiente()" [disabled]="page * limit >= total">
+    Siguiente ▶
+  </button>
+</div>
+
 
   }
 </div>

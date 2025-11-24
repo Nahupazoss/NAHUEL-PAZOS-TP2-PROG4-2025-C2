@@ -21,24 +21,28 @@ export class Publicaciones implements OnInit
   public confirmDeleteId: string | null = null;
   publicaciones: any[] = [];
   comentarios: { [key: string]: string } = {}; // comentario temporal por publicación
+  page = 1;
+  limit = 5;
+  total = 0;
 
   ngOnInit() 
   {
     this.cargarPublicaciones();
   }
 
-  cargarPublicaciones(orden: string = 'date') 
+  cargarPublicaciones(orden: string = this.ordenSeleccionado) 
   {
-    this.publicacionesService.obtenerPublicaciones(orden).subscribe({
-      next: (res) => {
-        this.publicaciones = res;
-        console.log("📌 Publicaciones recibidas:", this.publicaciones);
-      },
-      error: (err) => {
-        console.error(err);
-        this.toast.error('❌ Error al cargar las publicaciones');
-      },
-    });
+    this.publicacionesService
+      .obtenerPublicaciones(this.page, this.limit, orden)
+      .subscribe({
+        next: (res: any) => {
+          this.publicaciones = res.publicaciones;
+          this.total = res.total;
+        },
+        error: () => {
+          this.toast.error('❌ Error al cargar las publicaciones');
+        },
+      });
   }
 
   darLike(id: string) 
@@ -112,4 +116,21 @@ export class Publicaciones implements OnInit
       }
     });
   }
+
+  paginaAnterior() 
+  {
+    if (this.page > 1) {
+      this.page--;
+      this.cargarPublicaciones();
+    }
+  }
+
+  paginaSiguiente() 
+  {
+    if (this.page * this.limit < this.total) {
+      this.page++;
+      this.cargarPublicaciones();
+    }
+  }
+
 }
