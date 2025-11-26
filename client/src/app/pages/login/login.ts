@@ -26,29 +26,38 @@ export class Login
     const loginData = { correo, password };
 
     this.usuarioService.login(loginData).subscribe({
-      next: (res: any) => 
-      {
+      next: (res: any) => {
         console.log('Login exitoso:', res);
 
-        if (res && res.token) 
-        {
-          // Guarda el token
+        if (res && res.token) {
           this.authService.login(res.token, res);
 
-          // Guarda el usuario completo (sin el token)
           const { token, ...usuarioSinToken } = res;
           localStorage.setItem('user', JSON.stringify(usuarioSinToken));
 
           this.toastSv.success('✅ Login exitoso');
           this.router.navigate(['/miperfil']);
-        } 
-        else 
-        { 
+        } else {
           this.toastSv.error('Respuesta inválida del servidor', 'Error');
           localStorage.clear();
         }
       },
+      error: (err) => {
+        console.error(err);
+
+        if (err.error.message === 'Usuario deshabilitado por un administrador')
+        {
+          this.toastSv.error('🚫 Tu cuenta está deshabilitada por un administrador.');
+        } 
+        else 
+        {
+          this.toastSv.error('Credenciales incorrectas o usuario no válido.');
+        }
+
+        localStorage.clear();
+      }
     });
+
   }
 
 }

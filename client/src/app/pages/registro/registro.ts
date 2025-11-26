@@ -33,14 +33,14 @@ export class Registro
 
   formRegisterGroup = new FormGroup(
   {
-    nombre: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]),
-    apellido: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]),
+    nombre: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(15)]),
+    apellido: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(15)]),
     correo: new FormControl('', [Validators.required, Validators.email]),
     username: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(15)]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
     confirmPassword: new FormControl('', [Validators.required]),
     fechaNacimiento: new FormControl('', [Validators.required]),
-    descripcion: new FormControl('', [Validators.required, Validators.minLength(10)]),
+    descripcion: new FormControl('', [Validators.required, Validators.minLength(2)]),
   }, { validators: [Registro.passwordsMatchValidator] }); 
   
 

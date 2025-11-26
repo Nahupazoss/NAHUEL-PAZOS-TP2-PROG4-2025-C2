@@ -43,7 +43,6 @@ export class PublicacionesService
         .sort(sortOptions)    
         .skip(skip)
         .limit(limit)
-        .lean()
         .exec(),
 
       this.publicacionModel.countDocuments()
@@ -149,5 +148,33 @@ export class PublicacionesService
     .limit(3)                          
     .exec();
   }
+
+    async editarComentario(
+    pubId: string,
+    comentarioId: string,
+    userId: string,
+    nuevoTexto: string
+  ) {
+    const publicacion = await this.publicacionModel.findById(pubId);
+    if (!publicacion) throw new NotFoundException('Publicación no encontrada');
+
+    const comentario = (publicacion.comentarios as any).id(comentarioId);
+    if (!comentario) throw new NotFoundException('Comentario no encontrado');
+
+    // ❌ Si no es el dueño del comentario → no puede editar
+    if (comentario.usuarioId.toString() !== userId) {
+      throw new NotFoundException('No autorizado para editar este comentario');
+    }
+
+    comentario.texto = nuevoTexto;
+    comentario.editado = true;
+    await publicacion.save();
+
+    return {
+      mensaje: 'Comentario editado',
+      comentarioActualizado: comentario,
+    };
+  }
+
 
 }

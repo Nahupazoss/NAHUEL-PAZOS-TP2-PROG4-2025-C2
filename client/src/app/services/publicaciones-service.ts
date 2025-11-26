@@ -57,4 +57,15 @@ export class PublicacionesService {
   obtenerUltimasPublicaciones(usuarioId: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/ultimas/${usuarioId}`, { headers: this.getAuthHeaders() });
   }
+
+  editarComentario(pubId: string, comentarioId: string, texto: string) 
+  {
+    return this.http.patch(
+      `${this.apiUrl}/${pubId}/comentarios/${comentarioId}`,
+      { texto },
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  
 }

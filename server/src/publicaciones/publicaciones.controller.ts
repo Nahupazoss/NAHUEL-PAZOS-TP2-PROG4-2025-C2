@@ -87,4 +87,21 @@ export class PublicacionesController {
     return this.publicacionesService.toggleLike(id, req.user.id);
   }
 
+  @UseGuards(AuthGuard('jwt'))
+@Patch(':pubId/comentarios/:comentarioId')
+editarComentario(
+  @Req() req,
+  @Param('pubId') pubId: string,
+  @Param('comentarioId') comentarioId: string,
+  @Body('texto') texto: string
+) {
+  return this.publicacionesService.editarComentario(
+    pubId,
+    comentarioId,
+    req.user.id,
+    texto
+  );
+}
+
+
 }

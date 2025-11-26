@@ -14,63 +14,107 @@
   } @else {
 
     <div class="publicaciones-grid">
+
       @for (pub of publicaciones; track pub._id) {
 
-        <div class="publicacion-card">
+        <div class="publicacion-card" (click)="abrirPublicacion(pub)">
 
-          <!-- Imagen -->
           <img [src]="pub.imageUrl" alt="Publicación" class="publicacion-imagen" />
 
-          <!-- Usuario -->
           <div class="publicacion-usuario">
             👤 {{ pub.usuarioId?.username }}
           </div>
 
-          <!-- 🔥 BOTÓN ELIMINAR SOLO PARA ADMIN -->
           @if (auth.isAdmin()) {
-            <button class="btn-eliminar" (click)="abrirConfirmacion(pub._id)">
+            <button 
+              class="btn-eliminar" 
+              (click)="abrirConfirmacion(pub._id); $event.stopPropagation()">
               🗑️ Eliminar
             </button>
           }
 
-          <!-- Contenido -->
           <div class="publicacion-contenido">
+
             <p class="descripcion">{{ pub.descripcion }}</p>
 
             <div class="acciones">
-              <button (click)="darLike(pub._id)" class="btn-like">
+              <button (click)="darLike(pub._id); $event.stopPropagation()" class="btn-like">
                 ❤️ {{ pub.likes.length }}
               </button>
             </div>
 
-            <!-- Comentarios -->
+            <!-- 📌 COMENTARIOS -->
             <div class="comentarios">
               <h4>Comentarios</h4>
 
               @if (pub.comentarios?.length > 0) {
+
                 @for (coment of pub.comentarios; track $index) {
+
                   <div class="comentario">
+
                     <span class="usuario">
                       👤 {{ coment.usuarioId?.username || 'Usuario' }}
                     </span>
-                    <p>{{ coment.texto }}</p>
+
+                    <p>
+                      {{ coment.texto }}
+                      <span *ngIf="coment.editado" class="editado">(editado)</span>
+                    </p>
+
+                    <!-- ✏️ BOTÓN EDITAR SOLO SI ES EL DUEÑO -->
+                    @if (coment.usuarioId?._id === auth.getUser()._id) {
+                      <button 
+                        class="btn-editar"
+                        (click)="activarEdicion(pub._id, coment); $event.stopPropagation()">
+                        ✏️ Editar
+                      </button>
+                    }
+
                   </div>
+
                 }
+
               } @else {
                 <p class="sin-comentarios">Sin comentarios aún</p>
               }
 
+              <!-- 📝 FORMULARIO DE EDITAR COMENTARIO -->
+              @if (modoEdicion && pubEditandoId === pub._id) {
+                <div class="editar-comentario">
+
+                  <input
+                    type="text"
+                    [(ngModel)]="textoEditado"
+                    placeholder="Editar comentario..."
+                    (click)="$event.stopPropagation()"
+                  />
+
+                  <button (click)="guardarEdicion(); $event.stopPropagation()">
+                    💾 Guardar
+                  </button>
+
+                  <button (click)="cancelarEdicion(); $event.stopPropagation()">
+                    ❌ Cancelar
+                  </button>
+
+                </div>
+              }
+
+              <!-- 💬 AGREGAR COMENTARIO -->
               <div class="agregar-comentario">
                 <input
                   type="text"
                   placeholder="Escribe un comentario..."
                   [(ngModel)]="comentarios[pub._id]"
+                  (click)="$event.stopPropagation()"
                 />
-                <button (click)="comentar(pub._id)">💬 Enviar</button>
+                <button (click)="comentar(pub._id); $event.stopPropagation()">
+                  💬 Enviar
+                </button>
               </div>
 
             </div>
-
           </div>
         </div>
 
@@ -91,19 +135,29 @@
         }
 
       }
+
     </div>
+
     <div class="paginacion">
-  <button (click)="paginaAnterior()" [disabled]="page === 1">
-    ◀ Anterior
-  </button>
+      <button (click)="paginaAnterior()" [disabled]="page === 1">
+        ◀ Anterior
+      </button>
 
-  <span>Página {{ page }}</span>
+      <span>Página {{ page }}</span>
 
-  <button (click)="paginaSiguiente()" [disabled]="page * limit >= total">
-    Siguiente ▶
-  </button>
-</div>
-
+      <button (click)="paginaSiguiente()" [disabled]="page * limit >= total">
+        Siguiente ▶
+      </button>
+    </div>
 
   }
 </div>
+
+@if (mostrarModal) {
+  <app-ver-publicacion-modal
+    [publicacion]="publicacionSeleccionada"
+    (cerrar)="cerrarModal()"
+    (like)="darLike($event)"
+    (comentar)="comentar($event)"
+  ></app-ver-publicacion-modal>
+}

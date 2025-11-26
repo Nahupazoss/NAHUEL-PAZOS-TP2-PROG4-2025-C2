@@ -1,0 +1,45 @@
+<div class="modal-backdrop" (click)="cerrar.emit()"></div>
+
+<div class="modal-container">
+
+  <button class="btn-cerrar" (click)="cerrar.emit()">✖</button>
+
+  <div class="modal-content">
+
+    <!-- IMG -->
+    <div class="modal-image">
+      <img [src]="publicacion.imageUrl" />
+    </div>
+
+    <!-- INFO -->
+    <div class="modal-info">
+
+      <h3>@{{ publicacion.usuarioId?.username }}</h3>
+
+      <p class="descripcion">{{ publicacion.descripcion }}</p>
+
+      <button class="btn-like" (click)="emitirLike()">
+        ❤️ {{ publicacion.likes.length }}
+      </button>
+
+      <hr />
+
+      <h4>Comentarios</h4>
+
+      <div class="comentarios">
+        @for (c of publicacion.comentarios; track $index) {
+          <div class="comentario">
+            <b>@{{ c.usuarioId?.username }}:</b> {{ c.texto }}
+          </div>
+        }
+      </div>
+
+      <div class="agregar-comentario">
+        <input type="text" [(ngModel)]="nuevoComentario" placeholder="Escribe un comentario..." />
+        <button (click)="emitirComentario()">Enviar</button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
