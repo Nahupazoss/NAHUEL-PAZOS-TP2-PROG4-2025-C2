@@ -7,16 +7,24 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist : true,
+      whitelist: true,
     }),
   );
 
- app.enableCors({
-    origin: ['http://localhost:4200', 'http://127.0.0.1:4200'],
+  app.enableCors({
+    origin: [
+      'http://localhost:4200',
+      'http://127.0.0.1:4200',
+      /\.vercel\.app$/   // ✔ permite tu frontend deployado en Vercel
+    ],
     methods: 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
     credentials: true,
   });
-  
-  await app.listen(process.env.PORT ?? 3000);
+
+  const port = process.env.PORT || 3000;
+
+  await app.listen(port);
+  console.log('🚀 Servidor NestJS iniciado en puerto ' + port);
 }
+
 bootstrap();
